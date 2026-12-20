@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    font-family: 'Plus Jakarta Sans', 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    --bg-canvas: #ECEFF2;
+    --bg-surface: #F7F9FB;
+    --bg-elevated: #FFFFFF;
+    --bg-well: #E2E7EC;
+    --border-hairline: #CBD3DC;
+    --petrol-primary: #0B4D63;
+    --petrol-hover: #0E607A;
+    --petrol-text: #0B4D63;
+    --text-primary: #161C22;
+    --text-secondary: #515E6B;
+  }
+
+  .dark {
+    --bg-canvas: #14171A;
+    --bg-surface: #1B2026;
+    --bg-elevated: #222830;
+    --bg-well: #161B20;
+    --border-hairline: #2E3640;
+    --petrol-primary: #0E5A72;
+    --petrol-hover: #14728F;
+    --petrol-text: #4BB2CC;
+    --text-primary: #EDF1F5;
+    --text-secondary: #98A4B0;
+  }
+
+  [dir="rtl"] {
+    font-family: 'Vazirmatn', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button, a, select, input, textarea {
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--petrol-hover);
+    outline-offset: 1px;
+  }
+}
+
+/* Custom architectural gray & petrol scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 138, 154, 0.28);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(14, 90, 114, 0.55);
+}

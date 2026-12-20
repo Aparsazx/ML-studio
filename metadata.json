@@ -1,0 +1,8 @@
+{
+  "name": "ML Studio AI",
+  "description": "AI-Powered Machine Learning Development & Learning Environment for exploring datasets, preprocessing, training Scikit-Learn-compatible models, evaluating results, generating Python code, and learning ML interactively.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,61 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      PYTHON_SERVICE_URL: http://python-service:8001
+    volumes:
+      - mlstudio_data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+      python-service:
+        condition: service_healthy
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: mlstudio
+      POSTGRES_USER: mlstudio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-CHANGE_ME_STRONG_PASSWORD}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./postgres/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mlstudio -d mlstudio"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  python-service:
+    image: python:3.11-slim
+    working_dir: /srv/python_service
+    volumes:
+      - ./python_service:/srv/python_service:ro
+      - mlstudio_models:/srv/models
+    environment:
+      PYTHON_INTERNAL_TOKEN: ${PYTHON_INTERNAL_TOKEN:-CHANGE_ME_INTERNAL_TOKEN}
+    # Intentionally NOT published to host — accessible only on internal Docker network
+    expose:
+      - "8001"
+    command: >
+      sh -c "pip install --no-cache-dir -r requirements.txt &&
+             uvicorn main:app --host 0.0.0.0 --port 8001"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health')\""]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  mlstudio_data:
+  pg_data:
+  mlstudio_models:
